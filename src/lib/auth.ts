@@ -87,6 +87,7 @@ export function getClearAdminCookieOptions() {
 export async function checkAdminCredentials(username: string, password: string) {
   const adminUser = await runtimeEnvAsync("ADMIN_USERNAME");
   const adminPass = await runtimeEnvAsync("ADMIN_PASSWORD");
+  // Require both ADMIN_* vars; a lone ADMIN_USERNAME must not block PROFILE_GATE fallback.
   if (adminUser && adminPass) {
     return safeEqualStrings(username, adminUser) && safeEqualStrings(password, adminPass);
   }
@@ -95,7 +96,7 @@ export async function checkAdminCredentials(username: string, password: string) 
   const expectedPass = await runtimeEnvAsync("PROFILE_GATE_PASSWORD");
   if (!expectedUser || !expectedPass) {
     throw new Error(
-      "Admin credentials are not configured. Set PROFILE_GATE_USERNAME / PROFILE_GATE_PASSWORD (or ADMIN_USERNAME / ADMIN_PASSWORD).",
+      "Admin credentials are not configured. Set PROFILE_GATE_USERNAME / PROFILE_GATE_PASSWORD (or both ADMIN_USERNAME and ADMIN_PASSWORD).",
     );
   }
   return safeEqualStrings(username, expectedUser) && safeEqualStrings(password, expectedPass);

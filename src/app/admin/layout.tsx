@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { siteConfig } from "@/site.config";
+import { logoutAdmin } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -32,17 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               >
                 Site
               </Link>
-              <form
-                action={async () => {
-                  "use server";
-                  const { getClearAdminCookieOptions } = await import("@/lib/auth");
-                  const { cookies } = await import("next/headers");
-                  const jar = await cookies();
-                  const c = getClearAdminCookieOptions();
-                  jar.set(c.name, c.value, c);
-                  redirect("/admin/login");
-                }}
-              >
+              <form action={logoutAdmin}>
                 <button
                   type="submit"
                   className="rounded-md px-2.5 py-2 text-sm font-medium text-red-600 hover:bg-red-50"

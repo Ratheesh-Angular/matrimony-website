@@ -9,6 +9,7 @@ export async function GET() {
     PROFILE_GATE_PASSWORD: runtimeEnvConfigured("PROFILE_GATE_PASSWORD"),
     ADMIN_USERNAME: runtimeEnvConfigured("ADMIN_USERNAME"),
     ADMIN_PASSWORD: runtimeEnvConfigured("ADMIN_PASSWORD"),
+    ADMIN_SESSION_SECRET: runtimeEnvConfigured("ADMIN_SESSION_SECRET"),
     R2_BUCKET_NAME: runtimeEnvConfigured("R2_BUCKET_NAME"),
   };
 

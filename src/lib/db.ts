@@ -18,6 +18,11 @@ const cached: MongooseCache = global.mongooseCache ?? {
 
 global.mongooseCache = cached;
 
+function resetCache() {
+  cached.conn = null;
+  cached.promise = null;
+}
+
 export async function connectDB(): Promise<typeof mongoose> {
   const MONGODB_URI = runtimeEnv("MONGODB_URI");
   const MONGODB_DB_NAME = runtimeEnv("MONGODB_DB_NAME") || "business_site";
@@ -26,19 +31,34 @@ export async function connectDB(): Promise<typeof mongoose> {
     throw new Error("Please define MONGODB_URI in your environment");
   }
 
+  // Drop a dead/stale connection (common on Cloudflare Workers request reuse).
+  if (cached.conn && cached.conn.connection.readyState !== 1) {
+    resetCache();
+  }
+
   if (cached.conn) {
     return cached.conn;
   }
 
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, {
-      dbName: MONGODB_DB_NAME,
-      bufferCommands: false,
-    });
+    cached.promise = mongoose
+      .connect(MONGODB_URI, {
+        dbName: MONGODB_DB_NAME,
+        bufferCommands: false,
+      })
+      .catch((err) => {
+        resetCache();
+        throw err;
+      });
   }
 
-  cached.conn = await cached.promise;
-  return cached.conn;
+  try {
+    cached.conn = await cached.promise;
+    return cached.conn;
+  } catch (err) {
+    resetCache();
+    throw err;
+  }
 }
 
 export function getDbName() {
