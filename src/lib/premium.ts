@@ -1,3 +1,4 @@
+import { connectDB } from "@/lib/db";
 import { runtimeEnv } from "@/lib/runtime-env";
 import { Member } from "@/models/Member";
 import type { PaymentDoc } from "@/models/Payment";
@@ -37,6 +38,7 @@ export async function grantPremiumFromPayment(payment: {
   const memberId = memberIdFromPayment(payment);
   if (!memberId) return false;
 
+  await connectDB();
   await Member.findByIdAndUpdate(memberId, {
     $set: {
       isPremium: true,

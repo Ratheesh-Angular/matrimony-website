@@ -1,4 +1,5 @@
-import mongoose, { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { defineModel } from "@/lib/db";
 
 const AddressSchema = new Schema(
   {
@@ -73,8 +74,4 @@ export type MarriageProfileDoc = InferSchemaType<typeof MarriageProfileSchema> &
   updatedAt?: Date;
 };
 
-if (models.MarriageProfile) {
-  delete models.MarriageProfile;
-}
-
-export const MarriageProfile = model("MarriageProfile", MarriageProfileSchema);
+export const MarriageProfile = defineModel("MarriageProfile", MarriageProfileSchema);

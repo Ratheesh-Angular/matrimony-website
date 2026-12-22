@@ -1,4 +1,5 @@
-import mongoose, { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { defineModel } from "@/lib/db";
 
 const SubscriptionSchema = new Schema(
   {
@@ -46,5 +47,4 @@ export type SubscriptionDoc = InferSchemaType<typeof SubscriptionSchema> & {
   _id: mongoose.Types.ObjectId;
 };
 
-export const Subscription =
-  models.Subscription || model("Subscription", SubscriptionSchema);
+export const Subscription = defineModel("Subscription", SubscriptionSchema);

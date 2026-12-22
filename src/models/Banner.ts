@@ -1,4 +1,5 @@
-import mongoose, { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { defineModel } from "@/lib/db";
 
 const BannerSchema = new Schema(
   {
@@ -20,9 +21,4 @@ export type BannerDoc = InferSchemaType<typeof BannerSchema> & {
   _id: mongoose.Types.ObjectId;
 };
 
-// Drop cached model so schema changes apply under Next.js HMR
-if (models.Banner) {
-  delete models.Banner;
-}
-
-export const Banner = model("Banner", BannerSchema);
+export const Banner = defineModel("Banner", BannerSchema);

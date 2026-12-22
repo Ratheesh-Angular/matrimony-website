@@ -1,4 +1,5 @@
-import mongoose, { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { defineModel } from "@/lib/db";
 
 export type PaymentStatus = "unpaid" | "pending_review" | "approved" | "rejected";
 
@@ -33,4 +34,4 @@ export type MemberDoc = InferSchemaType<typeof MemberSchema> & {
   _id: mongoose.Types.ObjectId;
 };
 
-export const Member = models.Member || model("Member", MemberSchema);
+export const Member = defineModel("Member", MemberSchema);

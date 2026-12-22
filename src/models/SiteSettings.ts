@@ -1,4 +1,5 @@
-import mongoose, { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { defineModel } from "@/lib/db";
 
 const SocialLinksSchema = new Schema(
   {
@@ -31,5 +32,4 @@ export type SiteSettingsDoc = InferSchemaType<typeof SiteSettingsSchema> & {
   _id: mongoose.Types.ObjectId;
 };
 
-export const SiteSettings =
-  models.SiteSettings || model("SiteSettings", SiteSettingsSchema);
+export const SiteSettings = defineModel("SiteSettings", SiteSettingsSchema);

@@ -1,4 +1,5 @@
-import mongoose, { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { defineModel } from "@/lib/db";
 
 const PlanSchema = new Schema(
   {
@@ -23,4 +24,4 @@ export type PlanDoc = InferSchemaType<typeof PlanSchema> & {
   _id: mongoose.Types.ObjectId;
 };
 
-export const Plan = models.Plan || model("Plan", PlanSchema);
+export const Plan = defineModel("Plan", PlanSchema);

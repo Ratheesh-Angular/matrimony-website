@@ -1,4 +1,5 @@
-import mongoose, { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { defineModel } from "@/lib/db";
 
 const GalleryItemSchema = new Schema(
   {
@@ -16,8 +17,4 @@ export type GalleryItemDoc = InferSchemaType<typeof GalleryItemSchema> & {
   _id: mongoose.Types.ObjectId;
 };
 
-if (models.GalleryItem) {
-  delete models.GalleryItem;
-}
-
-export const GalleryItem = model("GalleryItem", GalleryItemSchema);
+export const GalleryItem = defineModel("GalleryItem", GalleryItemSchema);

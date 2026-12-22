@@ -91,18 +91,16 @@ function getR2Config(): R2Config {
   return { accessKeyId, secretAccessKey, bucket, publicBaseUrl, endpoint };
 }
 
-let s3Client: S3Client | null = null;
-
+// A new client per call on purpose: on Cloudflare Workers a cached client would
+// keep HTTP connections that belong to an earlier request (same class of bug as
+// a shared database connection).
 function getS3Client(): S3Client {
-  if (!s3Client) {
-    const { accessKeyId, secretAccessKey, endpoint } = getR2Config();
-    s3Client = new S3Client({
-      region: "auto",
-      endpoint,
-      credentials: { accessKeyId, secretAccessKey },
-    });
-  }
-  return s3Client;
+  const { accessKeyId, secretAccessKey, endpoint } = getR2Config();
+  return new S3Client({
+    region: "auto",
+    endpoint,
+    credentials: { accessKeyId, secretAccessKey },
+  });
 }
 
 export async function storePublicImage(options: {

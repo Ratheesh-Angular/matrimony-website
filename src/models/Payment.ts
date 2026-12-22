@@ -1,4 +1,5 @@
-import mongoose, { Schema, models, model, type InferSchemaType } from "mongoose";
+import mongoose, { Schema, type InferSchemaType } from "mongoose";
+import { defineModel } from "@/lib/db";
 
 const PaymentSchema = new Schema(
   {
@@ -25,4 +26,4 @@ export type PaymentDoc = InferSchemaType<typeof PaymentSchema> & {
   _id: mongoose.Types.ObjectId;
 };
 
-export const Payment = models.Payment || model("Payment", PaymentSchema);
+export const Payment = defineModel("Payment", PaymentSchema);
